@@ -25,6 +25,7 @@ import { checkForUpdates, UpdateStatus } from '@/lib/version_check';
 
 import { useBangumiSubscription } from '@/contexts/BangumiSubscriptionContext';
 import { useDownloadManager } from '@/contexts/DownloadManagerContext';
+import { useLocale } from '@/contexts/LocaleContext';
 
 import { VersionPanel } from './VersionPanel';
 
@@ -37,6 +38,7 @@ export const UserMenu: React.FC = () => {
   const router = useRouter();
   const { openManager } = useDownloadManager();
   const { openManager: openBangumiManager } = useBangumiSubscription();
+  const { locale, setLocale } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
@@ -811,6 +813,45 @@ export const UserMenu: React.FC = () => {
 
           {/* 设置项 */}
           <div className='space-y-6'>
+            {/* 界面语言切换 */}
+            <div className='flex items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-700'>
+              <div>
+                <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300'>
+                  界面语言
+                </h4>
+                <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
+                  切换界面显示语言
+                </p>
+              </div>
+              <div
+                className='inline-flex shrink-0 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 p-1'
+                data-no-locale-convert='true'
+              >
+                <button
+                  type='button'
+                  onClick={() => setLocale('zh-TW')}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                    locale === 'zh-TW'
+                      ? 'bg-white dark:bg-gray-700 text-green-600 dark:text-green-400 shadow-sm'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  }`}
+                >
+                  繁體中文
+                </button>
+                <button
+                  type='button'
+                  onClick={() => setLocale('zh-CN')}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                    locale === 'zh-CN'
+                      ? 'bg-white dark:bg-gray-700 text-green-600 dark:text-green-400 shadow-sm'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  }`}
+                >
+                  简体中文
+                </button>
+              </div>
+            </div>
+
             {/* 豆瓣数据源选择 */}
             <div className='space-y-3'>
               <div>
