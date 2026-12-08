@@ -81,6 +81,8 @@ export default [
         alert: 'readonly',
         prompt: 'readonly',
         Element: 'readonly',
+        Document: 'readonly',
+        MutationRecord: 'readonly',
         Node: 'readonly',
         NodeList: 'readonly',
         DOMParser: 'readonly',

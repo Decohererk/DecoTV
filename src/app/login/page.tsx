@@ -12,6 +12,7 @@ import {
   VersionCheckResult,
 } from '@/lib/version_check';
 
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { useSite } from '@/components/SiteProvider';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -280,7 +281,8 @@ function LoginPageClient() {
         </>
       )}
 
-      <div className='absolute top-4 right-4 z-20'>
+      <div className='absolute top-4 right-4 z-20 flex items-center gap-2'>
+        <LanguageToggle />
         <ThemeToggle />
       </div>
 

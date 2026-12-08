@@ -29,6 +29,7 @@ import {
 
 import FastLink from './FastLink';
 import SourceBrowserIcon from './icons/SourceBrowserIcon';
+import { LanguageToggle } from './LanguageToggle';
 import { useSite } from './SiteProvider';
 import { ThemeToggle } from './ThemeToggle';
 import { UserMenu } from './UserMenu';
@@ -374,6 +375,7 @@ function TopNavbar() {
             </div>
 
             <div className='flex shrink-0 items-center gap-2'>
+              <LanguageToggle />
               <ThemeToggle />
               <UserMenu />
             </div>
